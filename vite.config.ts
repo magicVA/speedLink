@@ -5,10 +5,19 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [
-    build(),
+    build({
+      // Include public directory as static assets
+      outputDir: 'dist',
+    }),
     devServer({
       adapter,
-      entry: 'src/index.tsx'
-    })
-  ]
+      entry: 'src/index.tsx',
+    }),
+  ],
+  build: {
+    outDir: 'dist',
+    rollupOptions: {
+      external: [],
+    },
+  },
 })
